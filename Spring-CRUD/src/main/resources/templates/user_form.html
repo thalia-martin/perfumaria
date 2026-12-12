@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+<div th:replace="cabecalho :: head"></div>
+
+	<title>Crud Manager - Usuário</title>
+</head>
+
+<body>
+	<div class="container my-2">
+		<h2>Usuário</h2>
+		<form action="#" method="POST"
+		th:action="@{/users/save}"
+		th:object="${usuario}">
+
+			<input type="hidden" id="id" th:field="*{id}">
+
+			<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></span>
+			<input type="text" placeholder="Nome" class="form-control mb-4 col-4" th:field="*{name}">
+
+			<span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="text-danger"></span>
+			<input type="text" placeholder="Gênero (M ou F)" class="form-control mb-4 col-4" th:field="*{gender}">
+
+			<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></span>
+			<input type="text" placeholder="Email (usado no login)" class="form-control mb-4 col-4" th:field="*{email}">
+
+			<!-- Senha: o Thymeleaf nunca preenche este campo -->
+			<span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></span>
+			<input type="password" placeholder="Senha (ao editar, deixe vazio para manter)" class="form-control mb-4 col-4" th:field="*{password}">
+
+			<!-- Dados do endereço -->
+			<input type="hidden" id="id_addr" th:field="*{address.id}">
+
+			<span th:if="${#fields.hasErrors('address.place')}" th:errors="*{address.place}" class="text-danger"></span>
+			<input type="text" placeholder="Logradouro" class="form-control mb-4 col-4" th:field="*{address.place}">
+
+			<span th:if="${#fields.hasErrors('address.number')}" th:errors="*{address.number}" class="text-danger"></span>
+			<input type="text" placeholder="Número" class="form-control mb-4 col-4" th:field="*{address.number}">
+
+			<span th:if="${#fields.hasErrors('address.city')}" th:errors="*{address.city}" class="text-danger"></span>
+			<input type="text" placeholder="Cidade" class="form-control mb-4 col-4" th:field="*{address.city}">
+
+			<span th:if="${#fields.hasErrors('address.zipCode')}" th:errors="*{address.zipCode}" class="text-danger"></span>
+			<input type="text" placeholder="CEP" class="form-control mb-4 col-4" th:field="*{address.zipCode}">
+
+			<button type="submit" class="btn btn-info col-2">Salvar</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/users}">Usuários</a>
+	</div>
+</body>
+</html>

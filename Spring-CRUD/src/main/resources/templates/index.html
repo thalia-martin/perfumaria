@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<th:block th:replace="cabecalho :: head"></th:block>
+	<title>Perfumaria - Início</title>
+</head>
+<body class="bg-light">
+	<div class="container d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+
+		<h1 class="text-primary">Perfumaria</h1>
+		<hr class="w-50">
+
+		<div class="mb-3">
+			<a th:href="@{/perfumes}" class="btn btn-secondary mx-1">Perfumes</a>
+			<a th:href="@{/brands}" class="btn btn-secondary mx-1">Marcas</a>
+			<a th:href="@{/users}" class="btn btn-secondary mx-1">Usuários</a>
+		</div>
+
+		<form th:action="@{/logout}" method="post">
+			<button type="submit" class="btn btn-outline-danger">Sair</button>
+		</form>
+
+	</div>
+</body>
+</html>

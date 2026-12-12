@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<th:block th:replace="~{cabecalho :: head}"></th:block>
+	<title>Perfumaria - Marcas</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h1>Marcas</h1>
+		<a th:href="@{/}" class="btn btn-secondary btn-sm mb-3">Início</a>
+		<a th:href="@{/brands/form}" class="btn btn-primary btn-sm mb-3 float-right">Adicionar Marca</a>
+		<table class="table table-striped table-responsive-md">
+			<thead>
+				<tr>
+					<th>Nome</th>
+					<th>Origem</th>
+					<th>Ano</th>
+					<th>Fundador</th>
+					<th>Email</th>
+					<th>Ações</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="brand : ${brandsList}">
+					<td th:text="${brand.name}"></td>
+					<td th:text="${brand.origin}"></td>
+					<td th:text="${brand.foundationYear}"></td>
+					<td th:text="${brand.founder}"></td>
+					<td th:text="${brand.email}"></td>
+					<td>
+						<a class="btn btn-primary" th:href="@{/brands/update/{id}(id=${brand.id})}">Alterar</a>
+						<a class="btn btn-danger" th:href="@{/brands/delete/{id}(id=${brand.id})}">Excluir</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>

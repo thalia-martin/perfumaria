@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<div th:replace="cabecalho :: head"></div> 
+		
+		<title>Crud Manager - Usuários</title>
+	</head>
+	<body>
+		<div class="container my-2">
+			<h1>Usuários</h1>
+			<div>				
+			<a class="btn btn-secondary" th:href="@{/}">Voltar</a>
+				<a th:href="@{/users/form}"
+				class="btn btn-primary btn-sm mb-3 float-right">
+		   			Adicionar Usuário</a>
+			</div>
+			<table class="table table-striped table-responsive-md">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Email</th>
+						<th>Gênero</th>
+						<th>Endereço</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="user: ${usuariosList}">
+						<td th:text="${user.name}" ></td>
+						<td th:text="${user.email}" ></td>
+						<td th:text="${user.gender}" ></td>
+						
+					
+						<td th:text="${user.address.place + ', nº ' + user.address.number}"></td>
+						<td>
+							<a class="btn btn-primary" th:href="@{/users/update/{id}(id=${user.id})}">Alterar</a>
+							<a class="btn btn-danger"  th:href="@{/users/delete/{id}(id=${user.id})}">Excluir</a>			
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div>
+	</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<th:block th:replace="~{cabecalho :: head}"></th:block>
+	<title>Perfumaria - Cadastro de Marca</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h1>Cadastro de Marca</h1>
+		<form th:action="@{/brands/save}" th:object="${brand}" method="post">
+			<input type="hidden" th:field="*{id}">
+			<div class="form-group">
+				<label>Nome</label>
+				<input type="text" class="form-control" th:field="*{name}">
+				<small class="text-danger" th:errors="*{name}"></small>
+			</div>
+			<div class="form-group">
+				<label>Origem</label>
+				<input type="text" class="form-control" th:field="*{origin}">
+				<small class="text-danger" th:errors="*{origin}"></small>
+			</div>
+			<div class="form-group">
+				<label>Ano de fundação</label>
+				<input type="number" class="form-control" th:field="*{foundationYear}">
+				<small class="text-danger" th:errors="*{foundationYear}"></small>
+			</div>
+			<div class="form-group">
+				<label>Fundador</label>
+				<input type="text" class="form-control" th:field="*{founder}">
+				<small class="text-danger" th:errors="*{founder}"></small>
+			</div>
+			<div class="form-group">
+				<label>Email</label>
+				<input type="email" class="form-control" th:field="*{email}">
+				<small class="text-danger" th:errors="*{email}"></small>
+			</div>
+			<button type="submit" class="btn btn-primary">Salvar</button>
+			<a th:href="@{/brands}" class="btn btn-secondary">Cancelar</a>
+		</form>
+	</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<th:block th:replace="~{cabecalho :: head}"></th:block>
+	<title>Perfumaria - Perfumes</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h1>Perfumes</h1>
+		<a th:href="@{/}" class="btn btn-secondary btn-sm mb-3">Início</a>
+		<a th:href="@{/perfumes/form}" class="btn btn-primary btn-sm mb-3 float-right">Adicionar Perfume</a>
+		<table class="table table-striped table-responsive-md">
+			<thead>
+				<tr>
+					<th>Nome</th>
+					<th>Marca</th>
+					<th>Volume (ml)</th>
+					<th>Preço (R$)</th>
+					<th>Gênero</th>
+					<th>Ações</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="perfume : ${perfumesList}">
+					<td th:text="${perfume.name}"></td>
+					<td th:text="${perfume.brand.name}"></td>
+					<td th:text="${perfume.size}"></td>
+					<td th:text="${#numbers.formatDecimal(perfume.price, 1, 2)}"></td>
+					<td th:text="${perfume.gender}"></td>
+					<td>
+						<a class="btn btn-primary" th:href="@{/perfumes/update/{id}(id=${perfume.id})}">Alterar</a>
+						<a class="btn btn-danger" th:href="@{/perfumes/delete/{id}(id=${perfume.id})}">Excluir</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>

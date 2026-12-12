@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<th:block th:replace="~{cabecalho :: head}"></th:block>
+	<title>Perfumaria - Cadastro de Perfume</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h1>Cadastro de Perfume</h1>
+		<form th:action="@{/perfumes/save}" th:object="${perfume}" method="post">
+			<input type="hidden" th:field="*{id}">
+			<div class="form-group">
+				<label>Nome</label>
+				<input type="text" class="form-control" th:field="*{name}">
+				<small class="text-danger" th:errors="*{name}"></small>
+			</div>
+			<div class="form-group">
+				<label>Volume (ml)</label>
+				<input type="number" class="form-control" th:field="*{size}">
+				<small class="text-danger" th:errors="*{size}"></small>
+			</div>
+			<div class="form-group">
+				<label>Preço</label>
+				<input type="number" step="0.01" class="form-control" th:field="*{price}">
+				<small class="text-danger" th:errors="*{price}"></small>
+			</div>
+			<div class="form-group">
+				<label>Gênero</label>
+				<select class="form-control" th:field="*{gender}">
+					<option value="">Selecione</option>
+					<option value="M">Masculino</option>
+					<option value="F">Feminino</option>
+					<option value="U">Unissex</option>
+				</select>
+				<small class="text-danger" th:errors="*{gender}"></small>
+			</div>
+			<div class="form-group">
+				<label>Marca</label>
+				<select class="form-control" th:field="*{brand}">
+					<option value="">Selecione</option>
+					<option th:each="b : ${brandsList}" th:value="${b.id}" th:text="${b.name}"></option>
+				</select>
+				<small class="text-danger" th:errors="*{brand}"></small>
+			</div>
+			<button type="submit" class="btn btn-primary">Salvar</button>
+			<a th:href="@{/perfumes}" class="btn btn-secondary">Cancelar</a>
+		</form>
+	</div>
+</body>
+</html>
